@@ -22,7 +22,7 @@ Este repositório é o código do meu portfólio, publicado em **[joandersantos.
 
 Designer de experiências digitais, formado em Artes Visuais pela UFU, com mais de 6 anos de projeto e clientes como **Unimed Uberlândia** e **PopVita**.
 
-Não entrego só layout. Estruturo a experiência, organizo o conteúdo, desenho a interface e, quando o projeto pede, também implemento e publico. É por isso que o Briefly e o Gestor de Eventos existem.
+Não entrego só layout. Estruturo a experiência, organizo o conteúdo, desenho a interface e, quando o projeto pede, também implemento e publico. É por isso que o Briefly, o Gestor de Eventos e o Criou existem.
 
 ## O que eu faço
 
@@ -52,6 +52,10 @@ Não entrego só layout. Estruturo a experiência, organizo o conteúdo, desenho
 **Do briefing bagunçado à proposta pronta.** Transforma a mensagem ou o áudio do cliente numa proposta com escopo, etapas, prazo e investimento, com link que o cliente aprova ou pede ajuste com um toque.
 Projetei e construí do zero: produto, interface, servidor, banco de dados, pagamentos e e-mail transacional.
 `Cloudflare Workers` `D1` `Asaas` `GitHub Actions`
+
+### [Criou](https://design-por-pergunta.joandersantos.workers.dev/) · [código](https://github.com/design-performance/criou-design) · [estudo de caso](https://joandersantos.com.br/criou/)
+**Você manda o recado. O Criou faz o design.** Para quem precisa divulgar o próprio negócio e não é designer: a pessoa escreve o recado, escolhe onde vai publicar e recebe feed, story e LinkedIn prontos no padrão da marca. Em pré-lançamento.
+`Cloudflare Workers` `D1` `Asaas` `JavaScript`
 
 ### [Gestor de Eventos](https://design-performance.github.io/gestordeeventos/) · [código](https://github.com/design-performance/gestordeeventos)
 **Seu evento organizado. Seus números sob controle.** App para quem produz eventos: agenda, orçamento e gastos de cada evento, com um painel que mostra quanto sobrou no fim do mês.
