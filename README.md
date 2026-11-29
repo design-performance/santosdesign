@@ -111,3 +111,4 @@ Para rodar localmente: `python3 -m http.server 8000` e abrir `http://localhost:8
 <sub>© Joander Santos, 2026 · Uberlândia, MG</sub>
 
 </div>
+
