@@ -53,7 +53,7 @@ Não entrego só layout. Estruturo a experiência, organizo o conteúdo, desenho
 Projetei e construí do zero: produto, interface, servidor, banco de dados, pagamentos e e-mail transacional.
 `Cloudflare Workers` `D1` `Asaas` `GitHub Actions`
 
-### [Criou](https://design-por-pergunta.joandersantos.workers.dev/) · [código](https://github.com/design-performance/criou-design) · [estudo de caso](https://joandersantos.com.br/criou/)
+### [Criou](https://crioudesign.com.br/) · [código](https://github.com/design-performance/criou-design) · [estudo de caso](https://joandersantos.com.br/criou/)
 **Você manda o recado. O Criou faz o design.** Para quem precisa divulgar o próprio negócio e não é designer: a pessoa escreve o recado, escolhe onde vai publicar e recebe feed, story e LinkedIn prontos no padrão da marca. Em pré-lançamento.
 `Cloudflare Workers` `D1` `Asaas` `JavaScript`
 
