@@ -1059,6 +1059,74 @@
   </div>
 </footer>
 
+<!-- Pop-up Criou Design -->
+<style>
+#criou-pop{border:0;padding:0;margin:auto;max-width:min(860px,calc(100vw - 32px));width:100%;background:transparent;color:#0e0d0c;overflow:visible}
+#criou-pop::backdrop{background:rgba(14,13,12,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#criou-pop .cp{position:relative;display:grid;grid-template-columns:1.15fr .85fr;background:#d4ff3a;border-radius:28px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+#criou-pop .cp-txt{padding:clamp(28px,4vw,44px);display:flex;flex-direction:column;gap:18px}
+#criou-pop .cp-logo{display:inline-flex;align-items:center;gap:.38em;font-size:34px;font-family:'Bricolage Grotesque',sans-serif;line-height:1}
+#criou-pop .cp-logo b{display:inline-flex;align-items:center;gap:.1em;font-weight:700;letter-spacing:-.05em}
+#criou-pop .cp-tag{font:500 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:rgba(14,13,12,.75)}
+#criou-pop h2{font:700 clamp(1.7rem,1.2rem + 1.8vw,2.5rem)/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:0;text-wrap:balance}
+#criou-pop p{font:300 16px/1.6 'Figtree',sans-serif;color:rgba(14,13,12,.82);margin:0;text-wrap:pretty}
+#criou-pop .cp-acoes{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:6px}
+#criou-pop .cp-ir{padding:14px 26px;border-radius:999px;background:#1f3dff;color:#f7f6f3;font:600 15px 'Figtree',sans-serif;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s}
+#criou-pop .cp-ir:hover{background:#0e0d0c;color:#f7f6f3}
+#criou-pop .cp-depois{background:none;border:0;padding:6px 0;font:600 14px 'Figtree',sans-serif;color:#0e0d0c;cursor:pointer;background-image:linear-gradient(#0e0d0c,#0e0d0c);background-repeat:no-repeat;background-size:100% 2px;background-position:0 100%}
+#criou-pop .cp-img{position:relative;background:#0e0d0c;min-height:100%}
+#criou-pop .cp-img img{position:absolute;left:50%;top:28px;transform:translateX(-50%) rotate(-4deg);width:78%;height:auto;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+#criou-pop .cp-fechar{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#f7f6f3;color:#0e0d0c;font:500 22px/1 'Figtree',sans-serif;cursor:pointer;display:grid;place-items:center}
+#criou-pop .cp-fechar:hover{background:#0e0d0c;color:#f7f6f3}
+#criou-pop :focus-visible{outline:3px solid #0e0d0c;outline-offset:3px}
+#criou-pop[open] .cp{animation:cpEntra .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes cpEntra{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@media (max-width:680px){
+ #criou-pop{margin:auto auto 0;max-width:100vw}
+ #criou-pop .cp{grid-template-columns:1fr;border-radius:28px 28px 0 0}
+ #criou-pop .cp-img{display:none}
+ #criou-pop .cp-txt{padding:32px 24px calc(28px + env(safe-area-inset-bottom))}
+ #criou-pop[open] .cp{animation-name:cpSobe}
+ @keyframes cpSobe{from{transform:translateY(100%)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){#criou-pop[open] .cp{animation:none}}
+</style>
+<dialog id="criou-pop" aria-labelledby="cp-titulo">
+ <div class="cp">
+  <button class="cp-fechar" type="button" aria-label="Fechar">×</button>
+  <div class="cp-txt">
+   <div class="cp-logo" aria-hidden="true"><b><span>CR</span><span style="width:.85em;height:.09em;background:#0e0d0c;margin-left:.06em"></span><span style="width:.26em;height:.26em;border-radius:50%;background:#ff2e88"></span></b><span style="font-weight:600;font-size:.6em;letter-spacing:-.02em">Criou Design</span></div>
+   <span class="cp-tag">Novo · grátis, sem cartão</span>
+   <h2 id="cp-titulo">Você manda o recado. <span style="color:#1f3dff">O Criou faz o design.</span></h2>
+   <p>Escreva o que quer divulgar e receba posts, stories e apresentações prontos, com a cara da sua marca. Sem saber design.</p>
+   <div class="cp-acoes">
+    <a class="cp-ir" href="https://crioudesign.com.br/?utm_source=portfolio&amp;utm_medium=popup" target="_blank" rel="noopener">Testar o Criou Design →</a>
+    <button class="cp-depois" type="button">Agora não</button>
+   </div>
+  </div>
+  <div class="cp-img" aria-hidden="true"><img data-src="/assets/img/casos/criou-celular.webp" alt="" width="780" height="1560" decoding="async"></div>
+ </div>
+</dialog>
+<script>
+(function(){
+ var d=document.getElementById('criou-pop'); if(!d||typeof d.showModal!=='function') return;
+ var K='criou-pop-visto', DIAS=7;
+ try{var v=+localStorage.getItem(K); if(v && Date.now()-v < DIAS*864e5) return;}catch(e){}
+ if(/[?&]utm_source=criou/.test(location.search)) return;
+ function marca(){try{localStorage.setItem(K,String(Date.now()))}catch(e){}}
+ function fecha(){d.close()}
+ d.addEventListener('close',marca);
+ d.querySelector('.cp-fechar').addEventListener('click',fecha);
+ d.querySelector('.cp-depois').addEventListener('click',fecha);
+ d.querySelector('.cp-ir').addEventListener('click',function(){marca();setTimeout(fecha,50)});
+ d.addEventListener('click',function(e){if(e.target===d)fecha()});
+ function abre(){
+  var i=d.querySelector('img[data-src]'); if(i&&window.matchMedia('(min-width:681px)').matches){i.src=i.dataset.src}
+  d.showModal(); d.querySelector('.cp-ir').focus({preventScroll:true});
+ }
+ window.addEventListener('load',function(){setTimeout(abre,1500)});
+})();
+</script>
 <!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "76d926f42e6e4853bf19718bc673cbcb"}'></script>
 </body>
 </html>
