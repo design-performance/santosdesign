@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joander Santos · Eu desenho como as coisas funcionam</title>
+<meta name="description" content="Designer de produto que também constrói: sites, sistemas e ferramentas, do briefing ao código publicado.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="fontes.css">
+<link rel="stylesheet" href="foco.css">
+</head>
+<body>
+<a class="pular" href="#trabalho">Pular para o trabalho</a>
+<div id="barra-prog" aria-hidden="true"><i></i></div>
+
+<header id="topo">
+  <a class="marca" href="#inicio" aria-label="Joander Santos, início"><b>JS<sup>®</sup></b><span>Joander Santos</span></a>
+  <nav aria-label="Seções">
+    <a href="#trabalho">Trabalho</a><a href="#produtos">Produtos</a><a href="#processo">Processo</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a>
+  </nav>
+  <div class="acoes-topo">
+    <button id="pausar" type="button" aria-pressed="false" title="Pausar animações"><span class="ico" aria-hidden="true">❚❚</span><span class="txt">Pausar movimento</span></button>
+    <a class="btn p mini" href="/#proposta">Monte seu projeto</a>
+  </div>
+</header>
+
+<main>
+  <!-- 01 · a página se construindo -->
+  <section id="inicio" class="cena heroi" aria-labelledby="h-inicio">
+    <img class="luz" src="/assets/img/casos/unimed-home.webp" alt="" aria-hidden="true" width="1600" height="846">
+    <div class="grid-esq" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
+    <span class="regua" aria-hidden="true"></span>
+    <span class="nota n-grid" aria-hidden="true">Grid 12 col · gutter 24</span>
+    <div class="heroi-in foco">
+      <div class="heroi-txt">
+        <div class="caixa c-h1">
+          <span class="nota n-h1" aria-hidden="true">H1 · Bricolage 800</span>
+          <h1 id="h-inicio"><span>Eu desenho</span><span>como as coisas</span><span class="acento">funcionam.</span></h1>
+        </div>
+        <div class="caixa c-p"><p class="lead">Sites, sistemas e ferramentas que tiram o atrito do trabalho. Do briefing ao código publicado, sem passar o bastão no meio do caminho.</p></div>
+        <div class="caixa c-btn botoes">
+          <a class="btn p" href="#trabalho">Ver o trabalho ↓</a>
+          <a class="btn g" href="/#proposta">Monte seu projeto</a>
+        </div>
+      </div>
+      <figure class="heroi-img">
+        <figcaption class="nota-img"><span>Img · 16:10 · Unimed Uberlândia</span><span class="em-foco">● Em foco</span></figcaption>
+        <div class="moldura"><img src="/assets/img/casos/unimed-home.webp" alt="Home do site novo da Unimed Uberlândia" width="1600" height="846"></div>
+      </figure>
+    </div>
+    <ol class="log" aria-label="Como esta página foi montada">
+      <li>grid de 12 colunas <b>ok</b></li>
+      <li>tipografia <b>ok</b></li>
+      <li>imagem em foco <b>ok</b></li>
+      <li class="vivo">no ar · aberto para projetos em Uberlândia <i></i></li>
+    </ol>
+  </section>
+
+  <!-- 02 · trabalho -->
+  <section id="trabalho" class="cena escura" aria-labelledby="h-trab">
+    <header class="cab foco">
+      <span class="rot">02 · Trabalho com clientes</span>
+      <h2 id="h-trab">Quatro projetos, um jeito de trabalhar.</h2>
+    </header>
+
+    <article class="proj foco" aria-labelledby="p1">
+      <div class="proj-txt">
+        <span class="take">Take 01/04 <em>Site institucional</em></span>
+        <h3 id="p1">Unimed Uberlândia</h3>
+        <p>O site novo da cooperativa, da estrutura à publicação no portal.</p>
+        <div class="apice"><span>O ponto alto</span><p>A mesma página se reorganiza em cada tela: computador, tablet e celular, sem perder nada.</p>
+          <ul class="tags"><li>Liferay</li><li>Blocos HTML</li><li>Responsivo</li><li>Equipe atualiza sem código</li></ul></div>
+        <div class="botoes"><a class="btn p" href="https://www.unimed.coop.br/site/web/uberlandia" target="_blank" rel="noopener">Abrir o site ↗</a><a class="btn g" href="/unimed/">Estudo de caso →</a></div>
+      </div>
+      <div class="resp" data-resp>
+        <div class="aparelho" data-tela="desk">
+          <img class="on" data-t="desk" src="/assets/img/v3/unimed-longa.webp" alt="Home da Unimed Uberlândia no computador" width="1200" height="3417" loading="lazy">
+          <img data-t="tab" src="/assets/img/v3/unimed-tablet.webp" alt="A mesma home no tablet" width="600" height="754" loading="lazy">
+          <img data-t="cel" src="/assets/img/v3/unimed-cel-longa.webp" alt="A mesma home no celular" width="430" height="1755" loading="lazy">
+        </div>
+        <div class="resp-tabs" role="group" aria-label="Ver o site em">
+          <button type="button" data-ver="desk" aria-pressed="true">Computador</button><button type="button" data-ver="tab" aria-pressed="false">Tablet</button><button type="button" data-ver="cel" aria-pressed="false">Celular</button>
+        </div>
+        <span class="largura" aria-live="polite">1440 px</span>
+      </div>
+      <div class="tambem">
+        <span class="rot">Também para a Unimed Uberlândia</span>
+        <ul>
+          <li><a href="https://design-performance.github.io/plataforma-unimed/" target="_blank" rel="noopener"><img src="/assets/img/v3/relatorio-desk.webp" alt="" width="1400" height="875" loading="lazy"><b>Plataforma de Produtividade</b><span>O fluxo do time medido em dias, com relatório pronto para a diretoria. ↗</span></a></li>
+          <li><a href="https://extraordinary-semolina-5bce6a.netlify.app/" target="_blank" rel="noopener"><img src="/assets/img/v3/dash-desk.webp" alt="" width="1400" height="621" loading="lazy"><b>Dashboard de demandas</b><span>Importa a planilha e devolve painel com diagnóstico por IA. ↗</span></a></li>
+          <li><a href="https://servicospropriosunimeduberlandia.framer.website/" target="_blank" rel="noopener"><img src="/assets/img/v3/servicos-desk.webp" alt="" width="1400" height="641" loading="lazy"><b>Serviços Próprios</b><span>Unidades e linhas de cuidado como uma rede só. ↗</span></a></li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="proj foco" aria-labelledby="p2">
+      <div class="proj-txt">
+        <span class="take">Take 02/04 <em>Portfólio + CMS</em></span>
+        <h3 id="p2">Raquel Frias</h3>
+        <p>Portfólio profissional com CMS, focado em posicionamento.</p>
+        <div class="apice"><span>O ponto alto</span><p>Tipografia editorial que posiciona uma profissional de comunicação antes da primeira linha.</p>
+          <ul class="tags"><li>Direção de arte</li><li>CMS</li><li>Domínio próprio</li></ul></div>
+        <div class="botoes"><a class="btn p" href="https://raquelfrias.com.br/" target="_blank" rel="noopener">Abrir o site ↗</a></div>
+      </div>
+      <div class="duo">
+        <div class="nav"><div class="bar-n" aria-hidden="true"><i></i><i></i><i></i><span>raquelfrias.com.br</span></div><img src="/assets/img/v3/raquel-desk.webp" alt="Site da Raquel Frias no computador" width="1400" height="621" loading="lazy"></div>
+        <div class="cel"><img src="/assets/img/v3/raquel-cel.webp" alt="O mesmo site no celular" width="430" height="609" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="proj foco" aria-labelledby="p3">
+      <div class="proj-txt">
+        <span class="take">Take 03/04 <em>Informativo digital</em></span>
+        <h3 id="p3">PopVita</h3>
+        <p>Informações da PopVita organizadas e acessíveis para o time.</p>
+        <div class="apice"><span>O ponto alto</span><p>Uma matéria de capa por mês, feita para ser lida no celular em dois minutos.</p>
+          <ul class="tags"><li>Framer</li><li>Editorial</li><li>Mobile first</li></ul></div>
+        <div class="botoes"><a class="btn p" href="https://popvitainformacoes.framer.website/" target="_blank" rel="noopener">Abrir o informativo ↗</a></div>
+      </div>
+      <div class="duo">
+        <div class="nav"><div class="bar-n" aria-hidden="true"><i></i><i></i><i></i><span>popvitainformacoes.framer.website</span></div><img src="/assets/img/v3/popvita-desk.webp" alt="Informativo PopVita no computador" width="892" height="687" loading="lazy"></div>
+        <div class="cel"><img src="/assets/img/v3/popvita-cel.webp" alt="O mesmo informativo no celular" width="430" height="532" loading="lazy"></div>
+      </div>
+    </article>
+
+    <article class="proj foco" aria-labelledby="p4">
+      <div class="proj-txt">
+        <span class="take">Take 04/04 <em>Portfólio + CMS</em></span>
+        <h3 id="p4">Criacamis</h3>
+        <p>Portfólio de design de posts e identidade com painel próprio.</p>
+        <div class="apice"><span>O ponto alto</span><p>A cliente publica trabalhos novos sozinha, sem mexer no layout e sem pagar plataforma.</p>
+          <ul class="tags"><li>GitHub Pages</li><li>CMS próprio</li><li>Zero mensalidade</li></ul></div>
+        <div class="botoes"><a class="btn p" href="https://criacamis.github.io/criacamis/" target="_blank" rel="noopener">Abrir o site ↗</a></div>
+      </div>
+      <div class="duo solo">
+        <div class="nav"><div class="bar-n" aria-hidden="true"><i></i><i></i><i></i><span>criacamis.github.io</span></div><img src="/assets/img/v3/criacamis-desk.webp" alt="Portfólio da Criacamis no computador" width="1400" height="875" loading="lazy"></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 03 · produtos -->
+  <section id="produtos" class="cena" aria-labelledby="h-prod">
+    <header class="cab foco escura-cab">
+      <span class="rot">03 · Produtos próprios</span>
+      <h2 id="h-prod">Três ideias que eu desenhei, construí e coloquei no ar.</h2>
+    </header>
+
+    <article class="prod" style="--c:#3b5bff" aria-labelledby="pr1" data-demo="briefly">
+      <div class="prod-in foco">
+        <div class="prod-txt">
+          <div class="selo-p"><b>B</b><span>Briefly · no ar</span></div>
+          <h3 id="pr1">Do briefing bagunçado à proposta pronta.</h3>
+          <p>Projetei e construí do zero: produto, interface, servidor, banco de dados e pagamentos. A mensagem ou o áudio do cliente vira proposta com escopo, etapas, prazo e investimento.</p>
+          <div class="botoes"><a class="btn b" href="https://briefly.app.br/?ref=portfolio" target="_blank" rel="noopener">Conhecer o Briefly ↗</a><a class="btn g" href="/briefly/">Estudo de caso</a><button class="rever" type="button">↻ Ver de novo</button></div>
+        </div>
+        <div class="demo bf" aria-hidden="true">
+          <div class="bf-msg"><span>WhatsApp · cliente</span><p class="bf-txt">Oi, preciso fazer um site pra minha loja. Quero moderno tipo Zara, com catálogo e link pro zap. Tenho uns 3 mil pra investir.</p></div>
+          <div class="bf-meio"><span>Briefly decodifica</span><ul><li>Escopo</li><li>Etapas</li><li>Prazo</li><li>Investimento</li><li>O que falta perguntar</li></ul></div>
+          <div class="bf-prop"><span>Proposta pronta</span>
+            <dl><div><dt>Projeto</dt><dd>Landing page + catálogo</dd></div><div><dt>Prazo estimado</dt><dd>15 dias úteis</dd></div><div><dt>Investimento sugerido</dt><dd>R$ 2.800 a R$ 3.500</dd></div></dl>
+            <b>Enviar link para aprovar →</b></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod" style="--c:#d81b6a" aria-labelledby="pr2" data-demo="criou">
+      <div class="prod-in foco">
+        <div class="prod-txt">
+          <div class="selo-p"><b>CR</b><span>Criou Design · grátis para testar</span></div>
+          <h3 id="pr2">Você manda o recado. O Criou faz o design.</h3>
+          <p>Para quem precisa divulgar o próprio negócio e não é designer: posts, stories e apresentações no padrão da marca, prontos para baixar.</p>
+          <div class="botoes"><a class="btn b" href="https://crioudesign.com.br/?utm_source=portfolio" target="_blank" rel="noopener">Testar o Criou ↗</a><a class="btn g" href="/criou/">Estudo de caso</a><button class="rever" type="button">↻ Ver de novo</button></div>
+        </div>
+        <div class="demo cr" aria-hidden="true">
+          <div class="cr-in"><span>Seu recado</span><p><span class="cr-txt">Pão quentinho às 7h</span><i></i></p></div>
+          <div class="cr-grade">
+            <div class="post l1"><span>Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em>Limpo</em></div>
+            <div class="post l2"><span>Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em>Manchete</em></div>
+            <div class="post l3"><span>Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em>Pôster</em></div>
+            <div class="post l4"><span>Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em>Neon</em></div>
+          </div>
+          <p class="cr-pe">Vários layouts · post, story e apresentação · prontos para baixar</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="prod" style="--c:#0d7d70" aria-labelledby="pr3" data-demo="gestor">
+      <div class="prod-in foco">
+        <div class="prod-txt">
+          <div class="selo-p"><b>GE</b><span>Gestor de Eventos · grátis, sem cartão</span></div>
+          <h3 id="pr3">Seu evento organizado. Seus números sob controle.</h3>
+          <p>App para quem produz eventos: agenda, orçamento e gastos de cada evento num lugar só, com um painel que mostra quanto sobrou no fim do mês.</p>
+          <div class="botoes"><a class="btn b" href="https://design-performance.github.io/gestordeeventos/" target="_blank" rel="noopener">Conhecer o Gestor ↗</a><a class="btn g" href="/gestor-de-eventos/">Estudo de caso</a><button class="rever" type="button">↻ Ver de novo</button></div>
+        </div>
+        <div class="demo ge" aria-hidden="true">
+          <div class="ge-card">
+            <div class="ge-topo"><div><span>Casamento</span><strong>Casamento Andrade</strong><small>18 out · 19:00 · Espaço Villa Bella</small></div><em>Confirmado</em></div>
+            <div class="ge-nums">
+              <div><span>Orçamento</span><b data-v="42" data-k="k">R$ 42k</b></div>
+              <div><span>Gasto até agora</span><b data-v="24" data-k="k">R$ 24k</b></div>
+              <div class="dest"><span>Disponível</span><b data-v="18" data-k="k">R$ 18k</b></div>
+              <div><span>Por convidado</span><b data-v="133">R$ 133</b></div>
+            </div>
+            <div class="ge-baixo">
+              <div class="ge-barras"><span>Onde o dinheiro foi</span>
+                <div class="bar"><span>Buffet</span><b>R$ 14,2k</b><i style="--w:59%;--b:#12a594"></i></div>
+                <div class="bar"><span>Som e luz</span><b>R$ 5,1k</b><i style="--w:21%;--b:#8a8f3c"></i></div>
+                <div class="bar"><span>Estrutura</span><b>R$ 3,4k</b><i style="--w:14%;--b:#3f5c8a"></i></div>
+                <div class="bar"><span>Equipe</span><b>R$ 1,3k</b><i style="--w:6%;--b:#a8577a"></i></div>
+              </div>
+              <ul class="ge-check"><li class="ok">Fechar contrato</li><li class="ok">Reservar o espaço</li><li class="ok">Contratar buffet</li><li>Aprovar layout do salão</li><li>Enviar convites</li></ul>
+            </div>
+          </div>
+          <div class="ge-cel"><img src="/assets/img/v3/gestor-cel.webp" alt="" width="430" height="931" loading="lazy"></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 04 · processo -->
+  <section id="processo" class="cena clara" aria-labelledby="h-proc">
+    <div class="proc-in">
+      <header class="cab foco">
+        <span class="rot">04 · Como eu trabalho</span>
+        <h2 id="h-proc">Do problema ao produto no ar.</h2>
+      </header>
+      <ol class="board">
+        <li><span class="q">01</span><strong>Entender</strong><p>Objetivos, público, contexto e o que precisa ser resolvido.</p></li>
+        <li><span class="q">02</span><strong>Estruturar</strong><p>Conteúdo, fluxos, páginas e funcionalidades.</p></li>
+        <li><span class="q">03</span><strong>Projetar</strong><p>UX, interface, componentes e direção visual.</p></li>
+        <li><span class="q">04</span><strong>Construir</strong><p>Código, CMS, integrações e funcionalidades.</p></li>
+        <li><span class="q">05</span><strong>Publicar</strong><p>Testes, ajustes, desempenho e publicação.</p></li>
+        <li><span class="q">06</span><strong>Evoluir</strong><p>Melhorias conforme o projeto cresce.</p></li>
+      </ol>
+      <div class="linha-proc" aria-hidden="true"><i></i></div>
+    </div>
+  </section>
+
+  <!-- 05 · sobre -->
+  <section id="sobre" class="cena escura" aria-labelledby="h-sobre">
+    <div class="sobre-in foco">
+      <figure class="foto"><img src="/assets/img/joander-1200.webp" alt="Joander Santos" width="1200" height="1120" loading="lazy"><figcaption>Joander Santos · Uberlândia, MG</figcaption></figure>
+      <div>
+        <span class="rot">05 · Sobre</span>
+        <h2 id="h-sobre">Sou Joander. Designer que <span class="acento">constrói.</span></h2>
+        <p>Trabalho onde design e tecnologia se encontram. Desenho o fluxo e a interface e, quando precisa, construo o sistema que faz aquilo rodar. É por isso que o Briefly, o Criou e o Gestor existem.</p>
+        <dl class="nums">
+          <div><dt>projetos</dt><dd>40+</dd></div><div><dt>anos</dt><dd>6</dd></div><div><dt>produtos no ar</dt><dd>3</dd></div><div><dt>para responder</dt><dd>24h</dd></div>
+        </dl>
+        <a class="btn g" href="/curriculo.html">Ver currículo →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 · contato -->
+  <section id="contato" class="cena preta" aria-labelledby="h-cont">
+    <div class="cont-in foco">
+      <div>
+        <span class="rot">06 · Próxima produção</span>
+        <h2 id="h-cont">Tem um processo que todo mundo odeia? <span class="lima">Me conta.</span></h2>
+        <p>Site, sistema, painel ou ferramenta interna. Monte o seu projeto e veja a faixa de investimento na hora, ou me chama direto. Respondo em até 24h.</p>
+        <div class="botoes">
+          <a class="btn p" href="/#proposta">Monte seu projeto →</a>
+          <a class="btn g" href="https://wa.me/5534999078347?text=Oi%20Joander!%20Vim%20pelo%20portf%C3%B3lio." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        </div>
+        <p class="redes"><a href="https://www.linkedin.com/in/joandersantos" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/joander.ph/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://github.com/design-performance" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+      <div class="creditos">
+        <h3 class="sr">Créditos</h3>
+        <div class="rolo">
+          <dl><dt>Direção</dt><dd>Joander Santos</dd></dl>
+          <dl><dt>Design de produto</dt><dd>Joander Santos</dd></dl>
+          <dl><dt>Código e publicação</dt><dd>Joander Santos</dd></dl>
+          <dl><dt>Com a participação de</dt><dd>Unimed Uberlândia<br>PopVita<br>Criacamis<br>Raquel Frias</dd></dl>
+          <dl><dt>Produtos originais</dt><dd>Briefly<br>Criou Design<br>Gestor de Eventos</dd></dl>
+          <dl><dt>Filmado em</dt><dd>Uberlândia · MG</dd></dl>
+          <p class="fim">Fim?</p>
+          <p class="fim-sub">O próximo projeto pode ser o seu.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer id="rodape"><span>© Joander Santos 2026</span><a href="#inicio">Voltar ao início ↑</a></footer>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="foco.js" defer></script>
+</body>
+</html>
