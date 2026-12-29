@@ -31,7 +31,8 @@
 <main>
   <!-- 01 · a página se construindo -->
   <section id="inicio" class="cena heroi" aria-labelledby="h-inicio">
-    <div class="luz" aria-hidden="true"></div>
+    <div class="espaco-fundo"><canvas id="espaco" role="img" aria-label="Animação de fundo: um anel de luz girando em volta de um centro escuro, com estrelas passando"></canvas></div>
+    <div class="veu-heroi" aria-hidden="true"></div>
     <div class="grid-esq" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
     <span class="regua" aria-hidden="true"></span>
     <span class="nota n-grid" aria-hidden="true">Grid 12 col · gutter 24</span>
@@ -47,12 +48,9 @@
           <a class="btn g" href="/#proposta">Monte seu projeto</a>
         </div>
       </div>
-      <figure class="heroi-img">
-        <figcaption class="nota-img"><span>Canvas · loop infinito · feito em código</span><span class="em-foco">● Em foco</span></figcaption>
-        <div class="moldura espaco"><canvas id="espaco" role="img" aria-label="Animação: um anel de luz girando em volta de um centro escuro, com estrelas passando ao fundo"></canvas></div>
-        <div class="dados-cam" aria-hidden="true"><span>f/1.4</span><span>24 fps</span><span>sem vídeo · 0 KB</span><span>Take 00</span></div>
-      </figure>
+      
     </div>
+    <p class="nota-fundo" aria-hidden="true"><span>Fundo · canvas · loop infinito · feito em código</span><span class="em-foco">● Em foco</span><span>f/1.4 · 24 fps · 0 KB de vídeo</span></p>
     <ol class="log" aria-label="Como esta página foi montada">
       <li>grid de 12 colunas <b>ok</b></li>
       <li>tipografia <b>ok</b></li>

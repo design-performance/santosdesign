@@ -62,7 +62,7 @@ $$('.resp-tabs button',resp).forEach(function(b){b.addEventListener('click',func
   function medir(){ var r=cv.getBoundingClientRect(); W=Math.max(1,r.width); H=Math.max(1,r.height); cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }
   function iniciar(){
     estrelas=[]; for(var i=0;i<NE;i++) estrelas.push({x:rnd(-1,1),y:rnd(-1,1),z:rnd(.05,1),b:rnd(.3,1)});
-    disco=[]; for(var j=0;j<ND;j++){ var r=Math.pow(Math.random(),1.6); disco.push({r:1.35+r*2.4,a:rnd(0,Math.PI*2),s:rnd(.8,1.2),l:rnd(.6,1.6)}); }
+    disco=[]; for(var j=0;j<ND;j++){ var r=Math.pow(Math.random(),1.6); disco.push({r:1.35+r*2.4,a:rnd(0,Math.PI*2),s:rnd(.8,1.2),l:rnd(1,2.4)}); }
   }
   function cor(r,al){ // perto do centro: quase branco; longe: laranja
     var k=Math.min(1,(r-1.35)/2.4), g=Math.round(230-120*k), b=Math.round(200-170*k);
@@ -72,13 +72,13 @@ $$('.resp-tabs button',resp).forEach(function(b){b.addEventListener('click',func
     if(!visivel&&W){ ult=agora; requestAnimationFrame(quadro); return; }
     if(visivel&&!raiz.classList.contains('pausado')&&!RM){ t+=Math.min(50,agora-(ult||agora))/1000; }
     ult=agora;
-    var R=Math.min(W,H)*.13, ox=W/2, oy=H/2, inc=.26;
+    var largo=W>H*1.15, R=Math.min(W,H)*(largo?.17:.2), ox=largo?W*.68:W*.5, oy=largo?H*.46:H*.27, inc=.26;
     cx.globalCompositeOperation='source-over'; cx.fillStyle='#020203'; cx.fillRect(0,0,W,H);
     // estrelas vindo devagar, desviadas pela gravidade perto do centro
     cx.globalCompositeOperation='lighter';
     for(var i=0;i<estrelas.length;i++){
       var e=estrelas[i]; e.z-=.012*(visivel?1:0)*((RM||raiz.classList.contains('pausado'))?0:1)*0.6; if(e.z<.05){e.z=1;e.x=rnd(-1,1);e.y=rnd(-1,1)}
-      var px=e.x/e.z*W*.35, py=e.y/e.z*H*.35, d=Math.sqrt(px*px+py*py)+.001, lente=R*R*1.6/d;
+      var px=e.x/e.z*W*.35+(W/2-ox)*0, py=e.y/e.z*H*.35, d=Math.sqrt(px*px+py*py)+.001, lente=R*R*1.6/d;
       px+=px/d*lente; py+=py/d*lente;
       if(d<R*1.05) continue;
       var a=(1-e.z)*e.b; cx.fillStyle='rgba(235,232,255,'+a.toFixed(3)+')';
@@ -94,7 +94,7 @@ $$('.resp-tabs button',resp).forEach(function(b){b.addEventListener('click',func
         var p=disco[j], ang=p.a+t*.55*p.s/Math.pow(p.r,1.5), sn=Math.sin(ang);
         if((sn>0)!==frente) continue;
         var x=Math.cos(ang)*p.r*R, y=sn*p.r*R*inc;
-        var al=Math.min(1,.18+.5/(p.r-.9))*(frente?1:.75)*(.55+.45*Math.cos(ang+.6));
+        var al=Math.min(1,.3+.7/(p.r-.9))*(frente?1:.75)*(.55+.45*Math.cos(ang+.6));
         cx.fillStyle=cor(p.r,al.toFixed(3)); cx.fillRect(ox+x,oy+y,p.l,p.l*.8);
       }
     }
@@ -151,7 +151,7 @@ $$('.foco').forEach(function(el){
     gsap.timeline({scrollTrigger:{trigger:heroi,start:'top top',end:'bottom top',scrub:true}})
       .to(el,{filter:'blur('+desfoque()+'px)',opacity:.25,scale:.95,ease:'none'});
     gsap.timeline({scrollTrigger:{trigger:heroi,start:'top top',end:'bottom top',scrub:true}})
-      .to(['.heroi .luz','.grid-esq','.log'],{opacity:0,ease:'none'});
+      .to(['.espaco-fundo','.grid-esq','.log','.nota-fundo'],{opacity:.15,filter:'blur(8px)',ease:'none'});
     return;
   }
   var tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
