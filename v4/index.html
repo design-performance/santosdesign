@@ -31,7 +31,7 @@
 <main>
   <!-- 01 · a página se construindo -->
   <section id="inicio" class="cena heroi" aria-labelledby="h-inicio">
-    <img class="luz" src="/assets/img/casos/unimed-home.webp" alt="" aria-hidden="true" width="1600" height="846">
+    <div class="luz" aria-hidden="true"></div>
     <div class="grid-esq" aria-hidden="true"><i style="--n:0"></i><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i><i style="--n:6"></i><i style="--n:7"></i><i style="--n:8"></i><i style="--n:9"></i><i style="--n:10"></i><i style="--n:11"></i></div>
     <span class="regua" aria-hidden="true"></span>
     <span class="nota n-grid" aria-hidden="true">Grid 12 col · gutter 24</span>
@@ -48,8 +48,9 @@
         </div>
       </div>
       <figure class="heroi-img">
-        <figcaption class="nota-img"><span>Img · 16:10 · Unimed Uberlândia</span><span class="em-foco">● Em foco</span></figcaption>
-        <div class="moldura"><img src="/assets/img/casos/unimed-home.webp" alt="Home do site novo da Unimed Uberlândia" width="1600" height="846"></div>
+        <figcaption class="nota-img"><span>Canvas · loop infinito · feito em código</span><span class="em-foco">● Em foco</span></figcaption>
+        <div class="moldura espaco"><canvas id="espaco" role="img" aria-label="Animação: um anel de luz girando em volta de um centro escuro, com estrelas passando ao fundo"></canvas></div>
+        <div class="dados-cam" aria-hidden="true"><span>f/1.4</span><span>24 fps</span><span>sem vídeo · 0 KB</span><span>Take 00</span></div>
       </figure>
     </div>
     <ol class="log" aria-label="Como esta página foi montada">
@@ -224,7 +225,7 @@
   <!-- 04 · processo -->
   <section id="processo" class="cena clara" aria-labelledby="h-proc">
     <div class="proc-in">
-      <header class="cab foco">
+      <header class="cab">
         <span class="rot">04 · Como eu trabalho</span>
         <h2 id="h-proc">Do problema ao produto no ar.</h2>
       </header>

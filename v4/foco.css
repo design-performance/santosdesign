@@ -54,7 +54,7 @@ ol,ul{list-style:none}
 
 /* 01 · abertura */
 .heroi{min-height:100svh;padding:calc(var(--topo) + 28px) var(--pad) 120px;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.heroi .luz{position:absolute;right:-10%;top:-20%;width:70%;height:130%;object-fit:cover;filter:blur(90px) saturate(1.3);opacity:.36;pointer-events:none}
+.heroi .luz{position:absolute;right:-12%;top:-10%;width:75%;height:120%;background:radial-gradient(closest-side,rgba(255,138,61,.55),rgba(255,90,31,.18) 45%,transparent 75%);filter:blur(60px);opacity:.55;pointer-events:none}
 .grid-esq{position:absolute;inset:0 var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;pointer-events:none}
 .grid-esq i{border-left:1px solid rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.07);transform-origin:top}
 .regua{position:absolute;left:var(--pad);right:var(--pad);top:var(--topo);height:14px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 1px,transparent 1px 10px);-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent);transform-origin:left}
@@ -72,7 +72,7 @@ ol,ul{list-style:none}
 .c-btn{margin-top:30px;width:max-content;max-width:100%}
 .heroi-img .moldura{aspect-ratio:16/10;border-radius:8px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.55);outline:1px dashed rgba(255,255,255,.3);outline-offset:8px}
 .heroi-img .moldura img{width:100%;height:100%;object-fit:cover;object-position:top}
-.nota-img{display:flex;justify-content:space-between;color:var(--cinza);font-size:11.5px;margin-bottom:12px}
+.nota-img{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;color:var(--cinza);font-size:11.5px;margin-bottom:12px}
 .em-foco{color:var(--lima)}
 .log{position:absolute;left:var(--pad);bottom:32px;display:grid;gap:4px;text-transform:none;font-size:12.5px;color:var(--cinza)}
 .log li::before{content:"> "}
@@ -98,7 +98,11 @@ ol,ul{list-style:none}
 .js .heroi h1 span:nth-child(1){animation-delay:.5s}.js .heroi h1 span:nth-child(2){animation-delay:.7s}.js .heroi h1 span:nth-child(3){animation-delay:.9s}
 .js .lead{animation:surge .6s 1.2s both}
 .js .c-btn .btn{animation:surge .6s 1.4s both}
-.js .heroi-img .moldura img{animation:foco-img 1.8s .6s var(--sai) both}
+.js .heroi-img .moldura canvas{animation:foco-img 2s .6s var(--sai) both}
+.moldura.espaco{background:#020203;aspect-ratio:4/3}
+.moldura.espaco canvas{display:block;width:100%;height:100%}
+.dados-cam{display:flex;justify-content:space-between;margin-top:16px;font:500 11.5px var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--cinza2)}
+.js .dados-cam{animation:surge .5s 2.2s both}
 .js .nota-img{animation:surge .4s .5s both}
 .js .heroi .luz{animation:acende 1.6s 1.6s both}
 .js .log li{animation:surge .3s both}
