@@ -151,7 +151,8 @@ $$('.foco').forEach(function(el){
     gsap.timeline({scrollTrigger:{trigger:heroi,start:'top top',end:'bottom top',scrub:true}})
       .to(el,{filter:'blur('+desfoque()+'px)',opacity:.25,scale:.95,ease:'none'});
     gsap.timeline({scrollTrigger:{trigger:heroi,start:'top top',end:'bottom top',scrub:true}})
-      .to(['.espaco-fundo','.grid-esq','.log','.nota-fundo'],{opacity:.15,filter:'blur(8px)',ease:'none'});
+      .to(['.grid-esq','.log','.nota-fundo'],{opacity:0,ease:'none'});
+    gsap.to('.espaco-fundo',{opacity:.6,ease:'none',scrollTrigger:{trigger:heroi,start:'top top',end:'bottom top',scrub:true}});
     return;
   }
   var tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});
