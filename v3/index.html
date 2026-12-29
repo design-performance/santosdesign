@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="js">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,294 +9,31 @@
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/favicon-32.png">
 <link rel="preload" href="/assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/gsap.min.js" as="script">
 <link rel="stylesheet" href="fontes.css">
-<style>
-:root{
-  --preto:#050505;--tinta:#0e0d0c;--papel:#f3f1ec;--cinza:#86837b;--laranja:#ff5a1f;--lima:#d4ff3a;
-  --bar:58px;--pad:clamp(20px,4vw,64px);
-  --ease:cubic-bezier(.7,0,.2,1);--sai:cubic-bezier(.16,1,.3,1);
-  --mono:'IBM Plex Mono',ui-monospace,monospace;--disp:'Bricolage Grotesque',sans-serif;--txt:'Figtree',system-ui,sans-serif;
-}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:var(--preto);color:var(--papel)}
-body{font:400 16px/1.55 var(--txt);-webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:none}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block;max-width:100%}
-.mono{font-family:var(--mono);font-weight:500;letter-spacing:.06em;text-transform:uppercase;font-size:11px}
-::selection{background:var(--laranja);color:#000}
-
-/* ---------- moldura de cinema ---------- */
-.lb{position:fixed;left:0;right:0;height:var(--bar);background:var(--preto);z-index:40;pointer-events:none}
-#lbT{top:0}#lbB{bottom:0}
-#hud{position:fixed;inset:0;z-index:60;pointer-events:none}
-#hud .topo,#hud .base{position:absolute;left:0;right:0;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad)}
-#hud .topo{top:0}#hud .base{bottom:0}
-#hud a,#hud button{pointer-events:auto}
-.marca{display:flex;align-items:center;gap:12px}
-.marca b{font:800 19px/1 var(--disp);letter-spacing:-.05em}
-.marca b sup{font-size:9px;vertical-align:top;margin-left:1px}
-.marca span{color:var(--cinza)}
-#cena-nome{position:absolute;left:50%;transform:translateX(-50%);color:var(--papel);white-space:nowrap}
-#cena-nome i{font-style:normal;color:var(--laranja)}
-#menu-d{display:flex;gap:4px}
-#menu-d button{padding:8px 12px;border-radius:99px;color:var(--cinza);transition:color .3s,background .3s}
-#menu-d button:hover,#menu-d button.on{color:var(--papel);background:rgba(255,255,255,.08)}
-#menu-btn{display:none;padding:10px 0}
-.rec{display:flex;align-items:center;gap:10px;color:var(--cinza)}
-.rec i{width:8px;height:8px;border-radius:50%;background:#ff2b2b;box-shadow:0 0 12px #ff2b2b;animation:pisca 1.2s steps(1) infinite}
-@keyframes pisca{50%{opacity:.15}}
-#tc{color:var(--papel);font-variant-numeric:tabular-nums}
-#trilho{display:flex;gap:6px;flex:0 1 420px}
-#trilho button{flex:1;height:18px;display:flex;align-items:center}
-#trilho button span{display:block;width:100%;height:2px;background:rgba(255,255,255,.16);position:relative;overflow:hidden}
-#trilho button span i{position:absolute;inset:0;background:var(--papel);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--sai)}
-#dica{color:var(--cinza);display:flex;gap:14px;align-items:center}
-#passo{color:var(--papel);font-variant-numeric:tabular-nums}
-.canto{position:fixed;width:18px;height:18px;z-index:39;pointer-events:none;border-color:rgba(255,255,255,.35);border-style:solid;border-width:0}
-.canto.a{top:calc(var(--bar) + 14px);left:14px;border-top-width:1px;border-left-width:1px}
-.canto.b{top:calc(var(--bar) + 14px);right:14px;border-top-width:1px;border-right-width:1px}
-.canto.c{bottom:calc(var(--bar) + 14px);left:14px;border-bottom-width:1px;border-left-width:1px}
-.canto.d{bottom:calc(var(--bar) + 14px);right:14px;border-bottom-width:1px;border-right-width:1px}
-
-/* granulação */
-#grao{position:fixed;inset:-50%;z-index:70;pointer-events:none;opacity:.075;mix-blend-mode:overlay;animation:grao .5s steps(1) infinite}
-@keyframes grao{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}}
-
-/* cartela de corte */
-#corte{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;opacity:0}
-#corte .in{text-align:center}
-#corte .mono{color:var(--laranja);display:block;margin-bottom:10px}
-#corte strong{font:800 clamp(44px,9vw,140px)/.9 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;display:block}
-
-/* ---------- abertura tipo trailer ---------- */
-#intro{position:fixed;inset:0;z-index:80;background:var(--preto);display:grid;place-items:center;overflow:hidden}
-#intro .slate{position:absolute;left:var(--pad);right:var(--pad);top:28px;display:flex;justify-content:space-between;color:var(--cinza)}
-#intro .slate b{color:var(--papel);font-weight:500}
-#intro .flash{position:absolute;inset:0;display:grid;place-items:center;opacity:0}
-#intro .flash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.35) brightness(.7)}
-#intro .flash.cor{background:var(--laranja)}
-#intro .flash strong{position:relative;font:800 clamp(64px,17vw,300px)/.85 var(--disp);font-stretch:75%;letter-spacing:-.04em;text-transform:uppercase;color:var(--papel);mix-blend-mode:difference}
-#intro .flash.cor strong{color:#000;mix-blend-mode:normal}
-#intro .titulo{position:relative;text-align:center;opacity:0}
-#intro .titulo .mono{color:var(--cinza);display:block;margin-bottom:18px}
-#intro .titulo h1{font:800 clamp(46px,11vw,190px)/.86 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;white-space:nowrap}
-#intro .titulo h1 em{font-style:normal;color:var(--laranja)}
-#intro .titulo p{margin-top:20px;color:var(--cinza)}
-#pular{position:absolute;right:var(--pad);bottom:28px;color:var(--cinza);padding:8px 0;transition:color .3s}
-#pular:hover{color:var(--papel)}
-#intro .contagem{position:absolute;left:var(--pad);bottom:28px;color:var(--cinza);font-variant-numeric:tabular-nums}
-
-/* ---------- cenas ---------- */
-main{position:fixed;inset:0}
-.cena{position:absolute;left:0;right:0;top:var(--bar);bottom:var(--bar);overflow:hidden;visibility:hidden;padding:clamp(28px,5vh,64px) var(--pad)}
-.cena.ativa{visibility:visible}
-.split-linha{overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:99px;font-weight:600;font-size:15px;transition:background .3s,color .3s,transform .3s var(--sai);will-change:transform}
-.btn.p{background:var(--papel);color:var(--tinta)}
-.btn.p:hover{background:var(--laranja);color:#000}
-.btn.g{box-shadow:inset 0 0 0 1px rgba(255,255,255,.28)}
-.btn.g:hover{background:rgba(255,255,255,.08)}
-.rot{color:var(--cinza);display:flex;align-items:center;gap:12px}
-.rot::before{content:"";width:28px;height:1px;background:currentColor}
-
-/* 01 ABERTURA */
-#abertura{padding:0}
-#abertura .reel{position:absolute;inset:0;z-index:0}
-#abertura .reel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;opacity:0}
-#abertura .veu{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,5,.94) 0%,rgba(5,5,5,.76) 45%,rgba(5,5,5,.5) 100%)}
-#abertura .luz{position:absolute;inset:0;backdrop-filter:grayscale(1) brightness(.55);-webkit-backdrop-filter:grayscale(1) brightness(.55);
-  -webkit-mask:radial-gradient(circle at var(--mx,70%) var(--my,45%),transparent 0,transparent 120px,#000 300px);mask:radial-gradient(circle at var(--mx,70%) var(--my,45%),transparent 0,transparent 120px,#000 300px)}
-#abertura .conteudo{position:relative;z-index:2;height:100%;padding-bottom:48px!important;display:flex;flex-direction:column;justify-content:center;padding:0 var(--pad);max-width:1280px}
-#abertura h2{font:800 clamp(44px,min(8.6vw,11vh),150px)/.88 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;max-width:11ch}
-#abertura h2 em{font-style:normal;color:var(--laranja)}
-#abertura .lead{max-width:520px;margin-top:26px;color:#cfccc4;font-size:clamp(15px,1.25vw,18px)}
-#abertura .acoes{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
-#abertura .rodape{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(20px,4vh,40px);display:flex;justify-content:space-between;color:var(--cinza)}
-#abertura .rodape .vivo{display:flex;align-items:center;gap:8px}
-#abertura .rodape .vivo i{width:7px;height:7px;border-radius:50%;background:var(--lima);box-shadow:0 0 10px var(--lima)}
-#abertura .legenda{position:absolute;z-index:2;right:var(--pad);top:clamp(20px,4vh,40px);color:var(--cinza);text-align:right}
-#abertura .legenda b{display:block;color:var(--papel);font-weight:500}
-
-/* 02 TRABALHO */
-#trabalho{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-rows:1fr auto;gap:clamp(18px,3vh,32px) clamp(24px,4vw,64px);background:var(--tinta)}
-#trab-info{display:flex;flex-direction:column;justify-content:center;min-width:0}
-#trab-info .take{color:var(--laranja);margin-bottom:18px;display:flex;gap:14px}
-#trab-info .take span{color:var(--cinza)}
-#trab-nome{font:800 clamp(40px,min(6.4vw,10vh),112px)/.9 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;min-height:1.8em}
-#trab-desc{color:#bdbab2;max-width:440px;margin-top:18px;min-height:3.1em}
-#trab-info .acoes{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-#trab-info .btn{padding:13px 20px;font-size:14px}
-#shot{position:relative;align-self:center;aspect-ratio:16/10;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.5)}
-#shot .quadro{position:absolute;inset:0;overflow:hidden}
-#shot .quadro img{width:100%;height:100%;object-fit:cover;object-position:top}
-#shot .cartaz{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(18px,2.4vw,34px);background:var(--c)}
-#shot .cartaz::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px) 0 0/48px 48px}
-#shot .cartaz strong{position:relative;font:800 clamp(46px,6.5vw,120px)/.85 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.9)}
-#shot .cartaz .mono{position:relative;color:rgba(255,255,255,.85)}
-#shot .cartaz .topo-c{visibility:hidden}
-#shot .meta{position:absolute;left:14px;right:14px;top:12px;display:flex;justify-content:space-between;color:rgba(255,255,255,.85);z-index:3;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-#shot .meta i{font-style:normal;color:#ff2b2b}
-#fita{grid-column:1/-1;display:flex;gap:8px;overflow:hidden;position:relative;padding:10px 0;border-top:1px dashed rgba(255,255,255,.14);border-bottom:1px dashed rgba(255,255,255,.14)}
-#fita button{flex:1 0 0;min-width:0;text-align:left;padding:10px 12px;border-radius:3px;background:rgba(255,255,255,.035);color:var(--cinza);transition:background .4s,color .4s;position:relative;overflow:hidden}
-#fita button b{display:block;font:700 15px/1.15 var(--disp);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;text-transform:none}
-#fita button.on{background:var(--papel);color:var(--tinta)}
-#fita button.on .mono{color:var(--laranja)}
-
-/* 03 PRODUTOS */
-#produtos{padding:0;background:#000}
-.prod{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,4vw,72px);padding:clamp(28px,5vh,64px) var(--pad);background:var(--c);color:var(--t,#fff);clip-path:inset(0 0 100% 0);overflow:hidden}
-.prod .marca-p{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.prod .marca-p b{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font:800 17px var(--disp);letter-spacing:-.03em;background:var(--t,#fff);color:var(--c)}
-.prod .marca-p span{font:700 20px var(--disp);letter-spacing:-.03em}
-.prod h3{font:800 clamp(36px,min(5.6vw,9vh),96px)/.9 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase}
-.prod p{max-width:460px;margin-top:20px;opacity:.86}
-.prod .acoes{display:flex;gap:10px;margin-top:26px;flex-wrap:wrap}
-.prod .btn.p{background:var(--t,#fff);color:var(--c)}
-.prod .btn.p:hover{background:#000;color:#fff}
-.prod .btn.g{box-shadow:inset 0 0 0 1px currentColor}
-.prod .selo{margin-top:26px;opacity:.75}
-.prod .palco{position:relative;height:100%;max-height:640px;display:grid;place-items:center;perspective:1400px}
-.prod .tela{position:relative;width:100%;aspect-ratio:16/10;border-radius:10px;overflow:hidden;box-shadow:0 50px 100px rgba(0,0,0,.45);transform-style:preserve-3d;background:#000}
-.prod .tela img{width:100%;height:100%;object-fit:cover;object-position:top}
-.prod .cel{position:absolute;right:-2%;bottom:2%;width:24%;aspect-ratio:1/2;border-radius:22px;overflow:hidden;border:5px solid #0b0b0b;box-shadow:0 30px 60px rgba(0,0,0,.5);background:#000}
-.prod .cel img{width:100%;height:100%;object-fit:cover;object-position:top}
-.prod .gigante{position:absolute;right:-.06em;bottom:-.2em;font:800 clamp(160px,30vw,520px)/.8 var(--disp);font-stretch:75%;letter-spacing:-.05em;opacity:.09;pointer-events:none;text-transform:uppercase}
-
-/* 04 PROCESSO */
-#processo{display:flex;flex-direction:column;justify-content:center;gap:clamp(20px,4vh,40px);background:var(--papel);color:var(--tinta)}
-#processo .rot{color:#77736b}
-#processo h3{font:800 clamp(36px,min(5.4vw,8.5vh),92px)/.9 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase;max-width:14ch}
-#board{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;position:relative}
-.painel{position:relative;border:1px solid #d8d5cd;border-radius:4px;padding:16px 16px 18px;min-height:clamp(150px,24vh,230px);display:flex;flex-direction:column;background:#fbfaf7;overflow:hidden}
-.painel .mono{color:#9a968d}
-.painel strong{font:800 clamp(22px,2vw,32px)/1 var(--disp);letter-spacing:-.03em;margin-top:auto}
-.painel p{font-size:13.5px;color:#625f58;margin-top:8px;line-height:1.4}
-.painel .q{position:absolute;right:12px;top:10px;font:800 54px/1 var(--disp);color:#ece9e2;letter-spacing:-.05em}
-.painel.ao-vivo{background:var(--tinta);color:var(--papel);border-color:var(--tinta)}
-.painel.ao-vivo p{color:#bdbab2}.painel.ao-vivo .mono{color:var(--laranja)}.painel.ao-vivo .q{color:#26241f}
-#cabeca{position:absolute;top:-14px;bottom:-14px;width:2px;background:var(--laranja);left:0;box-shadow:0 0 18px var(--laranja)}
-
-/* 05 SOBRE */
-#sobre{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,90px);align-items:center;background:var(--tinta)}
-#foto{position:relative;height:min(100%,680px);border-radius:4px;overflow:hidden;background:#1a1816}
-#foto img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.15)}
-#foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(255,90,31,.35));mix-blend-mode:multiply}
-#foto .mono{position:absolute;left:14px;bottom:12px;z-index:2;color:#fff}
-#sobre h3{font:800 clamp(36px,min(5.2vw,8.5vh),90px)/.9 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase}
-#sobre h3 em{font-style:normal;color:var(--laranja)}
-#sobre .txt p{color:#bdbab2;max-width:520px;margin-top:22px}
-#nums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:clamp(22px,4vh,40px);border-top:1px solid rgba(255,255,255,.14);padding-top:20px}
-#nums strong{font:800 clamp(34px,3.6vw,60px)/1 var(--disp);font-stretch:75%;letter-spacing:-.03em;display:block;font-variant-numeric:tabular-nums}
-#nums span{color:var(--cinza);font-size:13px}
-#sobre .acoes{margin-top:clamp(20px,4vh,34px)}
-
-/* 06 CONTATO / CRÉDITOS */
-#contato{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,90px);align-items:center;background:var(--preto)}
-#contato h3{font:800 clamp(40px,min(6.2vw,10vh),110px)/.88 var(--disp);font-stretch:75%;letter-spacing:-.03em;text-transform:uppercase}
-#contato h3 em{font-style:normal;color:var(--lima)}
-#contato p{color:#bdbab2;max-width:500px;margin-top:22px}
-#contato .acoes{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-#contato .redes{display:flex;gap:18px;margin-top:28px;color:var(--cinza)}
-#contato .redes a:hover{color:var(--papel)}
-#creditos{position:relative;height:min(100%,600px);overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(transparent,#000 18%,#000 82%,transparent)}
-#creditos .rolo{position:absolute;left:0;right:0;top:0;text-align:center}
-#creditos dl{margin-bottom:34px}
-#creditos dt{color:var(--cinza)}
-#creditos dd{font:700 clamp(18px,1.6vw,24px)/1.3 var(--disp);letter-spacing:-.02em;margin-top:6px}
-#creditos .fim{font:800 clamp(40px,4vw,64px)/1 var(--disp);font-stretch:75%;text-transform:uppercase;margin:40px 0 10px}
-
-/* menu de capítulos */
-#capitulos{position:fixed;inset:0;z-index:65;background:rgba(5,5,5,.97);display:flex;flex-direction:column;justify-content:center;padding:var(--bar) var(--pad);clip-path:inset(0 0 100% 0);visibility:hidden}
-#capitulos.aberto{visibility:visible}
-#capitulos button{display:flex;align-items:baseline;gap:18px;padding:8px 0;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
-#capitulos button .mono{color:var(--laranja);width:32px}
-#capitulos button strong{font:800 clamp(38px,9vw,64px)/1 var(--disp);font-stretch:75%;text-transform:uppercase;letter-spacing:-.02em}
-#fechar{position:absolute;top:0;right:var(--pad);height:var(--bar);color:var(--papel)}
-
-/* cursor */
-#cursor{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(255,255,255,.7);border-radius:50%;z-index:90;pointer-events:none;mix-blend-mode:difference;display:grid;place-items:center;transition:width .35s var(--sai),height .35s var(--sai),margin .35s var(--sai),background .35s}
-#cursor span{font:500 9px var(--mono);letter-spacing:.08em;opacity:0;color:#000;transition:opacity .2s}
-#cursor.grande{width:86px;height:86px;margin:-43px 0 0 -43px;background:#fff}
-#cursor.grande span{opacity:1}
-@media (hover:none),(pointer:coarse){#cursor{display:none}}
-
-/* ---------- celular ---------- */
-@media (max-width:900px){
-  :root{--bar:50px}
-  #menu-d,#cena-nome,#dica .tecla{display:none}
-  #menu-btn{display:block}
-  .marca span{display:none}
-  #trilho{flex:1}
-  .canto{display:none}
-  #abertura .legenda{display:none}
-  #abertura .veu{background:linear-gradient(180deg,rgba(5,5,5,.55),rgba(5,5,5,.86) 40%,rgba(5,5,5,.92))}
-  #shot .cartaz .topo-c{visibility:visible}
-  #abertura h2{font-size:clamp(46px,14.5vw,80px)}
-  #abertura .lead{font-size:15px;margin-top:18px}
-  #abertura .rodape .hint{display:none}
-  #trabalho{grid-template-columns:1fr;grid-template-rows:auto auto 1fr auto;align-content:start;gap:16px}
-  #shot{order:-1;aspect-ratio:16/9;width:100%}#shot .meta{display:none}
-  #trab-nome{font-size:clamp(38px,11.5vw,64px);min-height:0}
-  #trab-desc{font-size:14.5px;margin-top:10px;min-height:0}
-  #trab-info .acoes{margin-top:16px}
-  #trab-info .take{margin-bottom:10px}
-  #fita{grid-column:1;align-self:end;gap:5px;padding:8px 0}
-  #fita button{padding:8px 6px;flex:1 0 0}
-  #fita button b{display:none}
-  .prod{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:18px;padding-top:28px}
-  .prod h3{font-size:clamp(36px,11vw,58px)}
-  .prod p{font-size:14.5px;margin-top:12px}
-  .prod .acoes{margin-top:16px}
-  .prod .selo{display:none}
-  .prod .marca-p{margin-bottom:14px}
-  .prod .palco{height:auto;align-self:start}
-  .prod .cel{width:28%;right:2%;bottom:-8%}
-  #processo{justify-content:flex-start;gap:16px}
-  #processo h3{font-size:clamp(34px,10vw,54px)}
-  #board{grid-template-columns:repeat(2,1fr);gap:7px}
-  .painel{min-height:0;padding:11px 12px 12px}
-  .painel strong{font-size:19px;margin-top:22px}
-  .painel p{font-size:12px;margin-top:4px}
-  .painel .q{font-size:34px}
-  #cabeca{display:none}
-  #sobre{grid-template-columns:1fr;grid-template-rows:30% 1fr;gap:18px;align-items:start}
-  #foto{height:100%}
-  #sobre h3{font-size:clamp(34px,10vw,54px)}
-  #sobre .txt p{font-size:14.5px;margin-top:12px}
-  #nums{grid-template-columns:repeat(4,1fr);gap:6px;margin-top:16px;padding-top:14px}
-  #nums strong{font-size:30px}#nums span{font-size:11px}
-  #sobre .acoes{margin-top:16px}
-  #contato{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-content:start;gap:10px}
-  #contato h3{font-size:clamp(38px,11.5vw,62px)}
-  #contato p{font-size:14.5px;margin-top:14px}
-  #contato .acoes{margin-top:18px}
-  #contato .redes{margin-top:18px;flex-wrap:wrap;gap:14px}
-  #creditos{height:100%;min-height:120px}
-}
-@media (max-width:900px) and (max-height:700px){
-  #shot{aspect-ratio:2/1}
-  #trab-desc{display:none}
-  #board .painel p{display:none}
-  #sobre{grid-template-rows:22% 1fr}
-}
-@media (prefers-reduced-motion:reduce){#grao,.rec i{animation:none}}
-</style>
+<link rel="stylesheet" href="filme.css">
+<noscript><style>
+html,body{overflow:auto!important;height:auto}#intro,#hud,.lb,.canto,#corte,#cursor,#grao{display:none!important}
+main{position:static!important}.cena{position:relative!important;visibility:visible!important;top:auto!important;bottom:auto!important;min-height:100vh}
+.prod{position:relative!important;clip-path:none!important}
+</style></noscript>
 </head>
 <body>
+<a class="pular-conteudo" href="#contato" data-ir="5">Pular para o contato</a>
 <div id="grao" aria-hidden="true"></div>
+<p id="anuncio" class="sr" aria-live="polite"></p>
 
 <!-- abertura tipo trailer -->
 <div id="intro" aria-hidden="true">
   <div class="slate mono"><span>JS® <b>Rolo 01</b> · Take 01</span><span>Uberlândia · MG</span></div>
   <div class="flash" data-f><strong>Briefing</strong></div>
-  <div class="flash" data-f><img src="/assets/img/casos/unimed-home.webp" alt=""></div>
+  <div class="flash" data-f><img src="/assets/img/casos/unimed-home.webp" alt="" width="1600" height="846"></div>
   <div class="flash" data-f><strong>Fluxo</strong></div>
-  <div class="flash" data-f><img src="/assets/img/casos/briefly-home.webp" alt=""></div>
+  <div class="flash" data-f><img src="/assets/img/casos/briefly-home.webp" alt="" width="1440" height="900"></div>
   <div class="flash" data-f><strong>Interface</strong></div>
-  <div class="flash" data-f><img src="/assets/img/casos/criou-home.webp" alt=""></div>
+  <div class="flash" data-f><img src="/assets/img/v3/raquel-desk.webp" alt="" width="1400" height="621"></div>
   <div class="flash" data-f><strong>Código</strong></div>
-  <div class="flash" data-f><img src="/assets/img/casos/gestor-home.webp" alt=""></div>
+  <div class="flash" data-f><img src="/assets/img/v3/dash-desk.webp" alt="" width="1400" height="621"></div>
   <div class="flash cor" data-f><strong>No ar.</strong></div>
   <div class="titulo">
     <span class="mono">Um portfólio de</span>
@@ -312,37 +49,39 @@ main{position:fixed;inset:0}
 
 <div id="corte" aria-hidden="true"><div class="in"><span class="mono" id="corte-n">Cena 02</span><strong id="corte-t">Trabalho</strong></div></div>
 
-<div id="hud">
+<header id="hud">
   <div class="topo">
-    <a class="marca" href="#abertura" data-ir="0" aria-label="Início"><b>JS<sup>®</sup></b><span class="mono">Joander Santos</span></a>
-    <span id="cena-nome" class="mono"><i>Cena 01</i> · Abertura</span>
+    <a class="marca" href="#abertura" data-ir="0" aria-label="Joander Santos, voltar ao início"><b>JS<sup>®</sup></b><span class="mono">Joander Santos</span></a>
+    <span id="cena-nome" class="mono" aria-hidden="true"><i>Cena 01</i> · Abertura</span>
     <nav id="menu-d" class="mono" aria-label="Cenas">
       <button data-ir="1" type="button">Trabalho</button><button data-ir="2" type="button">Produtos</button><button data-ir="4" type="button">Sobre</button><button data-ir="5" type="button">Contato</button>
     </nav>
     <button id="menu-btn" class="mono" type="button" aria-expanded="false" aria-controls="capitulos">Cenas ☰</button>
   </div>
   <div class="base">
-    <span class="rec mono"><i></i><span id="tc">00:00:00:00</span></span>
-    <div id="trilho" aria-label="Progresso"></div>
+    <span class="rec mono" aria-hidden="true"><i></i><span id="tc">00:00:00:00</span></span>
+    <nav id="trilho" aria-label="Progresso das cenas"></nav>
     <span id="dica" class="mono"><span class="tecla">Role ou use ← →</span><span id="passo">01/06</span></span>
   </div>
-</div>
+</header>
 
-<div id="capitulos" role="dialog" aria-label="Cenas">
+<div id="capitulos" role="dialog" aria-modal="true" aria-label="Cenas">
   <button id="fechar" class="mono" type="button">Fechar ✕</button>
 </div>
 
 <main>
-  <!-- 01 -->
-  <section class="cena" id="abertura" data-nome="Abertura" data-cor="#050505">
-    <div class="reel">
-      <img src="/assets/img/casos/unimed-home.webp" alt="">
-      <img src="/assets/img/casos/briefly-home.webp" alt="">
-      <img src="/assets/img/casos/criou-home.webp" alt="">
-      <img src="/assets/img/casos/gestor-home.webp" alt="">
+  <!-- 01 ABERTURA -->
+  <section class="cena" id="abertura" data-nome="Abertura" aria-label="Abertura">
+    <div class="reel" aria-hidden="true">
+      <img src="/assets/img/casos/unimed-home.webp" alt="" width="1600" height="846" data-nome="Unimed Uberlândia">
+      <img data-src="/assets/img/casos/briefly-home.webp" alt="" width="1440" height="900" data-nome="Briefly">
+      <img data-src="/assets/img/v3/raquel-desk.webp" alt="" width="1400" height="621" data-nome="Raquel Frias">
+      <img data-src="/assets/img/casos/criou-home.webp" alt="" width="1440" height="720" data-nome="Criou Design">
+      <img data-src="/assets/img/v3/dash-desk.webp" alt="" width="1400" height="621" data-nome="Dashboard Unimed">
+      <img data-src="/assets/img/casos/gestor-home.webp" alt="" width="1440" height="720" data-nome="Gestor de Eventos">
     </div>
     <div class="luz"></div><div class="veu"></div>
-    <div class="legenda mono" id="reel-leg"><span>Em cena</span><b>Unimed Uberlândia</b></div>
+    <div class="legenda mono" id="reel-leg" aria-hidden="true"><span>Em cena</span><b>Unimed Uberlândia</b></div>
     <div class="conteudo">
       <span class="rot mono" data-e>Designer de produto que também constrói</span>
       <h2 data-split style="margin-top:22px">Eu desenho como as coisas <em>funcionam.</em></h2>
@@ -355,12 +94,17 @@ main{position:fixed;inset:0}
     <div class="rodape mono" data-e><span class="vivo"><i></i>Aberto para projetos · Uberlândia</span><span class="hint">Role para começar ↓</span></div>
   </section>
 
-  <!-- 02 -->
-  <section class="cena" id="trabalho" data-nome="Trabalho" data-passos="8" data-cor="#0e0d0c">
+  <!-- 02 TRABALHO -->
+  <section class="cena" id="trabalho" data-nome="Trabalho" data-passos="8" aria-label="Trabalho com clientes">
     <div id="trab-info">
       <div class="take mono" data-e><b id="trab-take">Take 01/08</b><span id="trab-tipo">Site institucional</span></div>
       <h3 id="trab-nome">Unimed Uberlândia</h3>
-      <p id="trab-desc" data-e>Navegação por perfil, serviços e atendimento em poucos cliques.</p>
+      <p id="trab-desc" data-e></p>
+      <div id="apice" data-e>
+        <span class="mono">O ponto alto</span>
+        <p id="apice-txt"></p>
+        <ul id="tags" class="mono"></ul>
+      </div>
       <div class="acoes" data-e>
         <a class="btn p" id="trab-abrir" href="#" target="_blank" rel="noopener" data-cursor="Abrir">Abrir projeto ↗</a>
         <a class="btn g" id="trab-caso" href="#" data-cursor="Ler">Estudo de caso →</a>
@@ -369,80 +113,121 @@ main{position:fixed;inset:0}
     <div id="shot" data-e>
       <div class="meta mono"><span><i>●</i> Take <span id="shot-n">01</span></span><span id="shot-url">unimed.coop.br</span></div>
     </div>
-    <div id="fita" data-e></div>
+    <div id="fita" data-e aria-label="Projetos"></div>
   </section>
 
-  <!-- 03 -->
-  <section class="cena" id="produtos" data-nome="Produtos" data-passos="3" data-cor="#000">
-    <article class="prod" style="--c:#3b5bff">
-      <div>
+  <!-- 03 PRODUTOS -->
+  <section class="cena" id="produtos" data-nome="Produtos" data-passos="3" aria-label="Produtos próprios">
+    <article class="prod" id="p-briefly" style="--c:#3b5bff" aria-label="Briefly">
+      <div class="prod-txt">
         <div class="marca-p"><b>B</b><span>Briefly</span></div>
         <h3 data-split>Do briefing bagunçado à proposta pronta.</h3>
         <p>Projetei e construí do zero: produto, interface, servidor, banco de dados e pagamentos. A mensagem ou o áudio do cliente vira proposta com escopo, etapas, prazo e investimento.</p>
         <div class="acoes"><a class="btn p" href="https://briefly.app.br/?ref=portfolio" target="_blank" rel="noopener" data-cursor="Abrir">Conhecer o Briefly ↗</a><a class="btn g" href="/briefly/" data-cursor="Ler">Estudo de caso</a></div>
         <div class="selo mono">Produto 01/03 · No ar</div>
       </div>
-      <div class="palco"><div class="tela"><img src="/assets/img/casos/briefly-home.webp" alt="Tela inicial do Briefly" loading="lazy"></div></div>
+      <div class="palco bf" aria-hidden="true">
+        <div class="bf-msg"><span class="mono">WhatsApp · cliente</span><p class="bf-txt">Oi, preciso fazer um site pra minha loja. Quero moderno tipo Zara, com catálogo e link pro zap. Tenho uns 3 mil pra investir.</p></div>
+        <div class="bf-meio"><span class="mono">Briefly decodifica</span><ul class="bf-chips mono"><li>Escopo</li><li>Etapas</li><li>Prazo</li><li>Investimento</li><li>O que falta perguntar</li></ul></div>
+        <div class="bf-prop">
+          <span class="mono">Proposta pronta</span>
+          <dl>
+            <div><dt class="mono">Projeto</dt><dd>Landing page + catálogo</dd></div>
+            <div><dt class="mono">Prazo estimado</dt><dd>15 dias úteis</dd></div>
+            <div><dt class="mono">Investimento sugerido</dt><dd class="bf-valor">R$ 2.800 a R$ 3.500</dd></div>
+          </dl>
+          <b class="bf-btn">Enviar link para aprovar →</b>
+        </div>
+      </div>
       <span class="gigante" aria-hidden="true">B</span>
     </article>
-    <article class="prod" style="--c:#ff2e88">
-      <div>
+    <article class="prod" id="p-criou" style="--c:#ff2e88" aria-label="Criou Design">
+      <div class="prod-txt">
         <div class="marca-p"><b>CR</b><span>Criou Design</span></div>
         <h3 data-split>Você manda o recado. O Criou faz o design.</h3>
         <p>Para quem precisa divulgar o próprio negócio e não é designer: posts, stories e apresentações no padrão da marca, prontos para baixar.</p>
         <div class="acoes"><a class="btn p" href="https://crioudesign.com.br/?utm_source=portfolio" target="_blank" rel="noopener" data-cursor="Abrir">Testar o Criou ↗</a><a class="btn g" href="/criou/" data-cursor="Ler">Estudo de caso</a></div>
         <div class="selo mono">Produto 02/03 · Grátis para testar</div>
       </div>
-      <div class="palco"><div class="tela"><img src="/assets/img/casos/criou-home.webp" alt="Tela inicial do Criou Design" loading="lazy"></div><div class="cel"><img src="/assets/img/casos/criou-celular.webp" alt="" loading="lazy"></div></div>
+      <div class="palco cr" aria-hidden="true">
+        <div class="cr-in"><span class="mono">Seu recado</span><p><span class="cr-txt">Pão quentinho às 7h</span><i class="cr-cursor"></i></p></div>
+        <div class="cr-grade">
+          <div class="post l1"><span class="mono">Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em class="mono">Limpo</em></div>
+          <div class="post l2"><span class="mono">Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em class="mono">Manchete</em></div>
+          <div class="post l3"><span class="mono">Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em class="mono">Pôster</em></div>
+          <div class="post l4"><span class="mono">Padaria Dona Rosa</span><strong>Pão quentinho às 7h</strong><em class="mono">Neon</em></div>
+        </div>
+        <div class="cr-pe mono">Vários layouts · post, story e apresentação · prontos para baixar</div>
+      </div>
       <span class="gigante" aria-hidden="true">C</span>
     </article>
-    <article class="prod" style="--c:#12a594">
-      <div>
+    <article class="prod" id="p-gestor" style="--c:#12a594" aria-label="Gestor de Eventos">
+      <div class="prod-txt">
         <div class="marca-p"><b>GE</b><span>Gestor de Eventos</span></div>
         <h3 data-split>Seu evento organizado. Seus números sob controle.</h3>
         <p>App para quem produz eventos: agenda, orçamento e gastos de cada evento num lugar só, com um painel que mostra quanto sobrou no fim do mês.</p>
         <div class="acoes"><a class="btn p" href="https://design-performance.github.io/gestordeeventos/" target="_blank" rel="noopener" data-cursor="Abrir">Conhecer o Gestor ↗</a><a class="btn g" href="/gestor-de-eventos/" data-cursor="Ler">Estudo de caso</a></div>
         <div class="selo mono">Produto 03/03 · Grátis, sem cartão</div>
       </div>
-      <div class="palco"><div class="tela"><img src="/assets/img/casos/gestor-home.webp" alt="Tela inicial do Gestor de Eventos" loading="lazy"></div><div class="cel"><img src="/assets/img/casos/gestor-entrada.webp" alt="" loading="lazy"></div></div>
+      <div class="palco ge" aria-hidden="true">
+        <div class="ge-card">
+          <div class="ge-topo"><div><span class="mono">Casamento</span><strong>Casamento Andrade</strong><small>18 out · 19:00 · Espaço Villa Bella</small></div><em>Confirmado</em></div>
+          <div class="ge-nums">
+            <div><span class="mono">Orçamento</span><b data-v="42" data-f="k">R$ 42k</b></div>
+            <div><span class="mono">Gasto até agora</span><b data-v="24" data-f="k">R$ 24k</b></div>
+            <div class="dest"><span class="mono">Disponível</span><b data-v="18" data-f="k">R$ 18k</b></div>
+            <div><span class="mono">Por convidado</span><b data-v="133">R$ 133</b></div>
+          </div>
+          <div class="ge-baixo">
+            <div class="ge-barras"><span class="mono">Onde o dinheiro foi</span>
+              <div class="bar"><span>Buffet</span><b>R$ 14,2k</b><i style="--w:59%;--b:#12a594"></i></div>
+              <div class="bar"><span>Som e luz</span><b>R$ 5,1k</b><i style="--w:21%;--b:#8a8f3c"></i></div>
+              <div class="bar"><span>Estrutura</span><b>R$ 3,4k</b><i style="--w:14%;--b:#3f5c8a"></i></div>
+              <div class="bar"><span>Equipe</span><b>R$ 1,3k</b><i style="--w:6%;--b:#a8577a"></i></div>
+            </div>
+            <ul class="ge-check"><li>Fechar contrato</li><li>Reservar o espaço</li><li>Contratar buffet</li><li>Aprovar layout do salão</li><li>Enviar convites</li></ul>
+          </div>
+        </div>
+        <div class="ge-cel"><img data-src="/assets/img/v3/gestor-cel.webp" alt="" width="430" height="931"></div>
+      </div>
       <span class="gigante" aria-hidden="true">G</span>
     </article>
   </section>
 
-  <!-- 04 -->
-  <section class="cena" id="processo" data-nome="Processo" data-cor="#f3f1ec">
+  <!-- 04 PROCESSO -->
+  <section class="cena" id="processo" data-nome="Processo" aria-label="Como eu trabalho">
     <span class="rot mono" data-e>Como eu trabalho · Storyboard</span>
     <h3 data-split>Do problema ao produto no ar.</h3>
     <div id="board">
-      <div class="painel"><span class="mono">Quadro 01</span><span class="q">01</span><strong>Entender</strong><p>Objetivos, público, contexto e o que precisa ser resolvido.</p></div>
-      <div class="painel"><span class="mono">Quadro 02</span><span class="q">02</span><strong>Estruturar</strong><p>Conteúdo, fluxos, páginas e funcionalidades.</p></div>
-      <div class="painel"><span class="mono">Quadro 03</span><span class="q">03</span><strong>Projetar</strong><p>UX, interface, componentes e direção visual.</p></div>
-      <div class="painel"><span class="mono">Quadro 04</span><span class="q">04</span><strong>Construir</strong><p>Código, CMS, integrações e funcionalidades.</p></div>
-      <div class="painel"><span class="mono">Quadro 05</span><span class="q">05</span><strong>Publicar</strong><p>Testes, ajustes, desempenho e publicação.</p></div>
-      <div class="painel"><span class="mono">Quadro 06</span><span class="q">06</span><strong>Evoluir</strong><p>Melhorias conforme o projeto cresce.</p></div>
-      <i id="cabeca"></i>
+      <div class="painel"><span class="mono">Quadro 01</span><span class="q" aria-hidden="true">01</span><strong>Entender</strong><p>Objetivos, público, contexto e o que precisa ser resolvido.</p></div>
+      <div class="painel"><span class="mono">Quadro 02</span><span class="q" aria-hidden="true">02</span><strong>Estruturar</strong><p>Conteúdo, fluxos, páginas e funcionalidades.</p></div>
+      <div class="painel"><span class="mono">Quadro 03</span><span class="q" aria-hidden="true">03</span><strong>Projetar</strong><p>UX, interface, componentes e direção visual.</p></div>
+      <div class="painel"><span class="mono">Quadro 04</span><span class="q" aria-hidden="true">04</span><strong>Construir</strong><p>Código, CMS, integrações e funcionalidades.</p></div>
+      <div class="painel"><span class="mono">Quadro 05</span><span class="q" aria-hidden="true">05</span><strong>Publicar</strong><p>Testes, ajustes, desempenho e publicação.</p></div>
+      <div class="painel"><span class="mono">Quadro 06</span><span class="q" aria-hidden="true">06</span><strong>Evoluir</strong><p>Melhorias conforme o projeto cresce.</p></div>
+      <i id="cabeca" aria-hidden="true"></i>
     </div>
   </section>
 
-  <!-- 05 -->
-  <section class="cena" id="sobre" data-nome="Sobre" data-cor="#0e0d0c">
-    <div id="foto" data-e><img src="/assets/img/joander-1200.webp" alt="Joander Santos" loading="lazy"><span class="mono">Joander Santos · Uberlândia, MG</span></div>
+  <!-- 05 SOBRE -->
+  <section class="cena" id="sobre" data-nome="Sobre" aria-label="Sobre">
+    <div id="foto" data-e><img data-src="/assets/img/joander-1200.webp" alt="Joander Santos" width="1200" height="1120"><span class="mono">Joander Santos · Uberlândia, MG</span></div>
     <div class="txt">
       <span class="rot mono" data-e>Sobre · O diretor</span>
       <h3 data-split style="margin-top:18px">Sou Joander. Designer que <em>constrói.</em></h3>
       <p data-e>Trabalho onde design e tecnologia se encontram. Desenho o fluxo e a interface e, quando precisa, construo o sistema que faz aquilo rodar. É por isso que o Briefly, o Criou e o Gestor existem.</p>
       <div id="nums" data-e>
-        <div><strong data-n="40" data-s="+">0</strong><span>projetos</span></div>
-        <div><strong data-n="6">0</strong><span>anos</span></div>
-        <div><strong data-n="3">0</strong><span>produtos no ar</span></div>
-        <div><strong data-n="24" data-s="h">0</strong><span>para responder</span></div>
+        <div><strong data-n="40" data-s="+">40+</strong><span>projetos</span></div>
+        <div><strong data-n="6">6</strong><span>anos</span></div>
+        <div><strong data-n="3">3</strong><span>produtos no ar</span></div>
+        <div><strong data-n="24" data-s="h">24h</strong><span>para responder</span></div>
       </div>
       <div class="acoes" data-e><a class="btn g" href="/curriculo.html" data-cursor="Ler">Ver currículo →</a></div>
     </div>
   </section>
 
-  <!-- 06 -->
-  <section class="cena" id="contato" data-nome="Contato" data-cor="#050505">
+  <!-- 06 CONTATO -->
+  <section class="cena" id="contato" data-nome="Contato" aria-label="Contato">
     <div>
       <span class="rot mono" data-e>Próxima produção</span>
       <h3 data-split style="margin-top:18px">Tem um processo que todo mundo odeia? <em>Me conta.</em></h3>
@@ -464,7 +249,7 @@ main{position:fixed;inset:0}
         <dl><dt class="mono">Código e publicação</dt><dd>Joander Santos</dd></dl>
         <dl><dt class="mono">Com a participação de</dt><dd>Unimed Uberlândia<br>PopVita<br>Criacamis<br>Raquel Frias</dd></dl>
         <dl><dt class="mono">Produtos originais</dt><dd>Briefly<br>Criou Design<br>Gestor de Eventos</dd></dl>
-        <dl><dt class="mono">Ferramentas</dt><dd>Figma · Framer · Adobe CC<br>HTML · CSS · JavaScript<br>Cloudflare · GitHub</dd></dl>
+        <dl><dt class="mono">Ferramentas</dt><dd>Figma · Framer · Adobe CC<br>HTML · CSS · JavaScript<br>Cloudflare · GitHub · Liferay</dd></dl>
         <dl><dt class="mono">Filmado em</dt><dd>Uberlândia · MG</dd></dl>
         <div class="fim">Fim?</div>
         <span class="mono" style="color:var(--cinza)">O próximo projeto pode ser o seu.</span>
@@ -475,10 +260,10 @@ main{position:fixed;inset:0}
 
 <div id="cursor" aria-hidden="true"><span></span></div>
 
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/SplitText.min.js"></script>
-<script src="vendor/ScrambleTextPlugin.min.js"></script>
-<script src="vendor/CustomEase.min.js"></script>
-<script src="filme.js"></script>
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/SplitText.min.js" defer></script>
+<script src="vendor/ScrambleTextPlugin.min.js" defer></script>
+<script src="vendor/CustomEase.min.js" defer></script>
+<script src="filme.js" defer></script>
 </body>
 </html>
