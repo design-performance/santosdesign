@@ -386,3 +386,12 @@ ol,ul{list-style:none}
 .tablet span{position:absolute;left:0;top:calc(100% + 8px);white-space:nowrap;font:500 10.5px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#06142b;background:#9fdcff;padding:2px 6px;border-radius:2px}
 .camada-rx.codigo .tablet{border-color:var(--lima)}.camada-rx.codigo .tablet i{background:rgba(212,255,58,.55)}.camada-rx.codigo .tablet b,.camada-rx.codigo .tablet span{background:var(--lima)}
 @media (max-width:1000px){.retrato{height:auto;width:min(100%,380px);max-height:none}.tablet span{white-space:normal;width:140px}}
+
+/* fotos reais */
+.retrato.foto-real{aspect-ratio:726/844;height:72vh;width:auto;max-height:72vh;overflow:hidden;border-radius:8px;background:#141210!important}
+.retrato.foto-real img{object-fit:cover;-webkit-mask:none;mask:none;filter:saturate(.9) contrast(1.05)}
+.camada-rx .retrato.foto-real{overflow:visible}
+.tira{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:28px}
+.tira img{aspect-ratio:1;object-fit:cover;border-radius:4px;filter:grayscale(1) contrast(1.05);transition:filter .4s}
+.tira li:hover img{filter:none}
+@media (max-width:1000px){.retrato.foto-real{height:auto;width:min(100%,420px);max-height:none}}
