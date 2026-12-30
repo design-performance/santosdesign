@@ -395,3 +395,24 @@ ol,ul{list-style:none}
 .tira img{aspect-ratio:1;object-fit:cover;border-radius:4px;filter:grayscale(1) contrast(1.05);transition:filter .4s}
 .tira li:hover img{filter:none}
 @media (max-width:1000px){.retrato.foto-real{height:auto;width:min(100%,420px);max-height:none}}
+
+/* foto como fundo inteiro da abertura (só no hero) */
+.heroi{padding:0;display:block;position:relative}
+.heroi .raiox.heroi-grade,.heroi .camada-rx{min-height:100svh;max-width:none;width:100%;padding:calc(var(--topo) + 28px) var(--pad) 150px;grid-template-columns:minmax(0,820px);align-content:center}
+.heroi .camada-rx{min-height:0}
+.retrato.foto-real.fundo{position:absolute;inset:0;z-index:0;width:100%;height:100%;max-height:none;aspect-ratio:auto;border-radius:0;justify-self:auto}
+.retrato.foto-real.fundo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;filter:grayscale(.1) brightness(.88) contrast(1.06)}
+.retrato.foto-real.fundo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,5,.9) 0%,rgba(5,5,5,.65) 38%,rgba(5,5,5,.1) 66%,rgba(5,5,5,0) 100%),linear-gradient(0deg,rgba(5,5,5,.95) 0%,rgba(5,5,5,0) 32%),linear-gradient(180deg,rgba(5,5,5,.6) 0%,rgba(5,5,5,0) 18%)}
+.camada-rx .retrato.foto-real.fundo::before{background:linear-gradient(90deg,rgba(6,20,43,.85) 0%,rgba(6,20,43,.4) 45%,rgba(6,20,43,0) 70%)}
+.heroi .heroi-in{position:relative;z-index:2}
+.heroi .grid-esq,.heroi .regua,.heroi .n-grid,.heroi .log{z-index:4;pointer-events:none}
+.heroi .raiox-ctrl{position:absolute;right:var(--pad);bottom:32px;margin:0;z-index:5;justify-content:flex-end}
+.js .retrato.foto-real.fundo img{animation:foco-img 2.2s .3s var(--sai) both}
+@media (max-width:1000px){
+  .heroi .raiox.heroi-grade,.heroi .camada-rx{padding:calc(var(--topo) + 28px) var(--pad) 48px;align-content:end}
+  .retrato.foto-real.fundo{width:100%;height:100%;max-width:none;justify-self:stretch}
+  .retrato.foto-real.fundo img{object-position:72% 18%}
+  .retrato.foto-real.fundo::before{background:linear-gradient(0deg,rgba(5,5,5,.96) 0%,rgba(5,5,5,.8) 42%,rgba(5,5,5,.15) 70%,rgba(5,5,5,.4) 100%)}
+  .heroi .raiox-ctrl{position:relative;right:auto;bottom:auto;padding:20px var(--pad) 0;justify-content:flex-start}
+  .heroi .log{position:relative;left:auto;bottom:auto;padding:16px var(--pad) 40px}
+}
