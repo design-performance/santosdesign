@@ -90,6 +90,27 @@ function trocarModo(m){
   $$('.camadas button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.modo===m)});
 }
 $$('[data-raiox]').forEach(criarRaiox);
+/* anotações presas no corpo: converte o ponto da foto para a tela, respeitando object-fit e object-position */
+function posAnot(){
+  $$('.retrato.fundo').forEach(function(fig){
+    var img=$('img',fig); if(!img) return;
+    var cw=fig.clientWidth, ch=fig.clientHeight, iw=+img.getAttribute('width'), ih=+img.getAttribute('height');
+    var s=Math.max(cw/iw,ch/ih), rw=iw*s, rh=ih*s;
+    var op=getComputedStyle(img).objectPosition.split(' '), px=parseFloat(op[0])/100, py=parseFloat(op[1]||'50%')/100;
+    var ox=(cw-rw)*px, oy=(ch-rh)*py;
+    var fb=fig.getBoundingClientRect(), txt=$('.heroi-in',fig.parentNode), tb=txt?txt.getBoundingClientRect():null;
+    $$('.anot li',fig).forEach(function(li){
+      var x=ox+(+li.dataset.ix)*rw, y=oy+(+li.dataset.iy)*rh;
+      var dentroTxt=tb&&x>tb.left-fb.left-20&&x<tb.right-fb.left+20&&y>tb.top-fb.top-20&&y<tb.bottom-fb.top+20;
+      var fora=x<12||x>cw-12||y<70||y>ch-24;
+      li.hidden=!!(fora||dentroTxt);
+      li.style.left=x.toFixed(1)+'px'; li.style.top=y.toFixed(1)+'px';
+      li.classList.toggle('esq',x>cw-240);
+    });
+  });
+}
+posAnot(); addEventListener('resize',posAnot); addEventListener('load',posAnot);
+$$('.retrato.fundo img').forEach(function(i){ if(!i.complete) i.addEventListener('load',posAnot); });
 $$('.camadas button').forEach(function(b){b.addEventListener('click',function(){trocarModo(b.dataset.modo)})});
 var btnTudo=$('#rx-tudo');
 if(btnTudo) btnTudo.addEventListener('click',function(){
@@ -208,8 +229,7 @@ $$('.prod').forEach(function(p){
 });
 
 /* ---------- créditos sobem com a rolagem ---------- */
-var box=$('.creditos'), rolo=$('.rolo');
-gsap.to(rolo,{y:function(){return -(rolo.offsetHeight-box.clientHeight)},ease:'none',scrollTrigger:{trigger:'#contato',start:'top 80%',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}});
+/* (créditos agora passam em loop pelo CSS) */
 
 /* foto do sobre entra em foco */
 gsap.fromTo('.foto img',{scale:1.15},{scale:1,ease:'none',scrollTrigger:{trigger:'.foto',start:'top bottom',end:'bottom top',scrub:true}});
